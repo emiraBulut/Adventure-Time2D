@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cytf8ik4gps51"]
+
+[ext_resource type="FontFile" uid="uid://ci1uq3yup6ump" path="res://kenney_pixel-platformer/platformer-p15-assets/more fonts/KiriFont.ttf" id="1_w5032"]
+[ext_resource type="Script" uid="uid://jisupps5jhrs" path="res://main_menu_button.gd" id="2_vkac0"]
+
+[node name="YouWin" type="Control" unique_id=79083759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=620637219]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 600.0
+color = Color(0.039215688, 1, 1, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1757399370]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 135.0
+offset_right = 736.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(1.0662901, 1.0662901, 0.04084467, 1)
+theme_override_colors/font_outline_color = Color(0.87058824, 0.07058824, 0.09803922, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_w5032")
+theme_override_font_sizes/font_size = 80
+text = "YOU WİN!"
+
+[node name="mainMenuButton" type="Button" parent="." unique_id=1680179146]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 309.0
+offset_right = 648.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0.8745098, 0.4627451, 0.9372549, 1)
+theme_override_fonts/font = ExtResource("1_w5032")
+theme_override_font_sizes/font_size = 30
+text = "Main Menu"
+script = ExtResource("2_vkac0")
+
+[connection signal="pressed" from="mainMenuButton" to="mainMenuButton" method="_on_mainMenuButton_pressed"]

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bnxg0eeutep0y"]
+
+[ext_resource type="Script" uid="uid://t0idkjhc2y36" path="res://enemy.gd" id="1_iifgy"]
+[ext_resource type="Texture2D" uid="uid://cukqrn6lc8023" path="res://coin/Enemies/slime_normal_rest.svg" id="1_qi2p4"]
+[ext_resource type="Texture2D" uid="uid://cqn61as8dbv8g" path="res://coin/Enemies/slime_normal_walk_b.svg" id="2_iifgy"]
+[ext_resource type="Texture2D" uid="uid://co3jsdq6qm0ow" path="res://coin/Enemies/slime_normal_flat.svg" id="3_epg4t"]
+[ext_resource type="AudioStream" uid="uid://bbtcu861nkxgf" path="res://kenney_pixel-platformer/soundsandmusic/sounds/pepSound2.ogg" id="5_epg4t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3yqyl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qi2p4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_iifgy")
+}],
+"loop": true,
+"name": &"crawl",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_epg4t")
+}],
+"loop": true,
+"name": &"squashed",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wujgv"]
+size = Vector2(37.5, 1.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iifgy"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epg4t"]
+size = Vector2(48, 22)
+
+[node name="enemy" type="CharacterBody2D" unique_id=1285888146]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_iifgy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=578851450]
+position = Vector2(0, -14)
+sprite_frames = SubResource("SpriteFrames_3yqyl")
+animation = &"crawl"
+frame_progress = 0.7271497
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1781339165]
+position = Vector2(0, 12.75)
+shape = SubResource("RectangleShape2D_wujgv")
+
+[node name="floor_checker" type="RayCast2D" parent="." unique_id=1079825283]
+target_position = Vector2(0, 20)
+collision_mask = 2
+
+[node name="top_cehecker" type="Area2D" parent="." unique_id=800650741]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top_cehecker" unique_id=24288078]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_iifgy")
+
+[node name="sides_checker" type="Area2D" parent="." unique_id=1908083982]
+collision_layer = 0
+collision_mask = 33
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sides_checker" unique_id=2004587420]
+shape = SubResource("RectangleShape2D_epg4t")
+
+[node name="Timer" type="Timer" parent="." unique_id=2000818194]
+wait_time = 0.5
+one_shot = true
+
+[node name="soundSquashed" type="AudioStreamPlayer" parent="." unique_id=555267276]
+stream = ExtResource("5_epg4t")
+volume_db = 7.0
+
+[connection signal="body_entered" from="top_cehecker" to="." method="_on_top_cehecker_body_entered"]
+[connection signal="body_entered" from="sides_checker" to="." method="_on_sides_checker_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

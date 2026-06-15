@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://6yhb47nb34sn"]
+
+[ext_resource type="Script" uid="uid://di4b88s0alar4" path="res://colin.gd" id="1_nojlr"]
+[ext_resource type="SpriteFrames" uid="uid://c6qawvcx8j0j1" path="res://new_sprite_frames.tres" id="2_nojlr"]
+[ext_resource type="AudioStream" uid="uid://cle3ay2qwtn0w" path="res://kenney_pixel-platformer/soundsandmusic/sounds/jump1.ogg" id="3_lwkmh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nojlr"]
+radius = 32.0
+height = 88.0
+
+[node name="colin" type="CharacterBody2D" unique_id=167470296]
+collision_mask = 6
+script = ExtResource("1_nojlr")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2142160285]
+sprite_frames = ExtResource("2_nojlr")
+animation = &"climb"
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1273138347]
+position = Vector2(0, 18)
+shape = SubResource("CapsuleShape2D_nojlr")
+
+[node name="Timer" type="Timer" parent="." unique_id=145337047]
+wait_time = 0.2
+
+[node name="soundjump" type="AudioStreamPlayer" parent="." unique_id=961087642]
+stream = ExtResource("3_lwkmh")
+volume_db = -18.0
+pitch_scale = 1.2
+
+[node name="wallchecker" type="RayCast2D" parent="." unique_id=272162090]
+position = Vector2(0, 12)
+rotation = -1.5707964
+target_position = Vector2(0, 30)
+collision_mask = 2
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

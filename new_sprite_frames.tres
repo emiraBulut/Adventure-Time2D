@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c6qawvcx8j0j1"]
+
+[ext_resource type="Texture2D" uid="uid://bp5cqka07ghny" path="res://oyun sprite/character_femalePerson_jump.png" id="1_h846p"]
+[ext_resource type="Texture2D" uid="uid://dfck1s1u6avxq" path="res://oyun sprite/character_femalePerson_climb0.png" id="2_g24hd"]
+[ext_resource type="Texture2D" uid="uid://rg6ophlwi8bc" path="res://oyun sprite/character_femalePerson_climb1.png" id="3_kgrdv"]
+[ext_resource type="Texture2D" uid="uid://24i0uqswf5lc" path="res://oyun sprite/character_femalePerson_duck.png" id="4_gqoet"]
+[ext_resource type="Texture2D" uid="uid://umgtws6as6u5" path="res://oyun sprite/character_femalePerson_idle.png" id="5_iqh05"]
+[ext_resource type="Texture2D" uid="uid://cmcgyv435g8eg" path="res://oyun sprite/character_femalePerson_walk1.png" id="6_cblqi"]
+[ext_resource type="Texture2D" uid="uid://cgmvouhvcb04l" path="res://oyun sprite/character_femalePerson_walk3.png" id="7_4ndvd"]
+[ext_resource type="Texture2D" uid="uid://clmivdwbbb46" path="res://oyun sprite/character_femalePerson_wide.png" id="8_g24hd"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_h846p")
+}],
+"loop": true,
+"name": &"air",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g24hd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kgrdv")
+}],
+"loop": true,
+"name": &"climb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_gqoet")
+}],
+"loop": true,
+"name": &"crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_iqh05")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_cblqi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4ndvd")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_g24hd")
+}],
+"loop": true,
+"name": &"wall",
+"speed": 5.0
+}]

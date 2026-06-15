@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://e27yy0uwyhos"]
+
+[ext_resource type="Script" uid="uid://do2xrsgn6pl17" path="res://enemy_2.gd" id="1_mvvu1"]
+[ext_resource type="Texture2D" uid="uid://bjjhyy6ex580w" path="res://coin/Enemies/barnacle_attack_b.svg" id="1_vfv5t"]
+[ext_resource type="Texture2D" uid="uid://dq7hhftue61sd" path="res://coin/Enemies/barnacle_attack_a.svg" id="2_mvvu1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hv4bk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vfv5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mvvu1")
+}],
+"loop": true,
+"name": &"war",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qr8xe"]
+radius = 22.0
+height = 64.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hv4bk"]
+radius = 20.0
+height = 70.0
+
+[node name="enemy2" type="CharacterBody2D" unique_id=1449188034]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_mvvu1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009545229]
+sprite_frames = SubResource("SpriteFrames_hv4bk")
+animation = &"war"
+frame_progress = 0.5982778
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2097033781]
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_qr8xe")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=2113115307]
+collision_layer = 16
+collision_mask = 33
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1609003321]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_hv4bk")
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]

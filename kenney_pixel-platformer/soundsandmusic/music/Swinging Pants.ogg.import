@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://hjoaur0yl024"
+path="res://.godot/imported/Swinging Pants.ogg-59847a0becfe671e5d705cc6f7b5ff44.oggvorbisstr"
+
+[deps]
+
+source_file="res://kenney_pixel-platformer/soundsandmusic/music/Swinging Pants.ogg"
+dest_files=["res://.godot/imported/Swinging Pants.ogg-59847a0becfe671e5d705cc6f7b5ff44.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c6l4oqpsxtk30"]
+
+[ext_resource type="Script" uid="uid://dlf0o1w3t3cxh" path="res://fireball.gd" id="1_olwj8"]
+[ext_resource type="Texture2D" uid="uid://bhfw07f4cxflo" path="res://oyun sprite/fireball.png" id="1_sf4mh"]
+[ext_resource type="AudioStream" uid="uid://dbr6cck8ye86e" path="res://kenney_pixel-platformer/soundsandmusic/sounds/minimize_001.ogg" id="3_wdani"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_olwj8"]
+radius = 12.0415945
+
+[node name="fireball" type="CharacterBody2D" unique_id=1233367702]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_olwj8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2014794022]
+texture = ExtResource("1_sf4mh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=893838933]
+shape = SubResource("CircleShape2D_olwj8")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1125981385]
+rect = Rect2(-93, -39, 192, 76)
+
+[node name="Timer" type="Timer" parent="." unique_id=1330888288]
+wait_time = 0.05
+one_shot = true
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=280090633]
+stream = ExtResource("3_wdani")
+volume_db = -25.0
+pitch_scale = 0.8
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

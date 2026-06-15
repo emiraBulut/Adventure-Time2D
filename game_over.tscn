@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://y5c8c8kbwocb"]
+
+[ext_resource type="FontFile" uid="uid://ci1uq3yup6ump" path="res://kenney_pixel-platformer/platformer-p15-assets/more fonts/KiriFont.ttf" id="1_yxx3c"]
+[ext_resource type="Script" uid="uid://jisupps5jhrs" path="res://main_menu_button.gd" id="2_ccer4"]
+
+[node name="gameOver" type="Control" unique_id=141399445]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1686310866]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 600.0
+color = Color(0.2568772, 0.0065903533, 0.020670677, 1)
+
+[node name="Label" type="Label" parent="." unique_id=785505254]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 157.0
+offset_right = 858.0
+offset_bottom = 297.0
+theme_override_colors/font_color = Color(0.9019608, 0.1882353, 0.16470589, 1)
+theme_override_colors/font_outline_color = Color(0.5647059, 0.6862745, 0.03529412, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_yxx3c")
+theme_override_font_sizes/font_size = 80
+text = "GAME OVER!"
+
+[node name="mainMenuButton" type="Button" parent="." unique_id=1421048939]
+layout_mode = 0
+offset_left = 361.0
+offset_top = 328.0
+offset_right = 664.0
+offset_bottom = 441.0
+theme_override_colors/font_color = Color(1.1304011, 0.6652928, 0.23019144, 1)
+theme_override_fonts/font = ExtResource("1_yxx3c")
+theme_override_font_sizes/font_size = 30
+text = "Main Menu"
+script = ExtResource("2_ccer4")
+
+[connection signal="pressed" from="mainMenuButton" to="mainMenuButton" method="_on_mainMenuButton_pressed"]

@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://b3rhopw0t6jed"]
+
+[ext_resource type="Texture2D" uid="uid://gtcpfjsjal60" path="res://kenney_pixel-platformer/platformer-p15-assets/UI/grey_button04.png" id="2_7j4gk"]
+[ext_resource type="Texture2D" uid="uid://b7ltgnnersha4" path="res://kenney_pixel-platformer/platformer-p15-assets/UI/grey_button13.png" id="3_n3q2a"]
+[ext_resource type="Texture2D" uid="uid://bpt52p5fn8l4x" path="res://kenney_pixel-platformer/platformer-p15-assets/UI/arrow-UP.png" id="4_hgfyx"]
+[ext_resource type="Texture2D" uid="uid://umgtws6as6u5" path="res://oyun sprite/character_femalePerson_idle.png" id="5_e1sv4"]
+[ext_resource type="Texture2D" uid="uid://do4d0b63x3yre" path="res://Platformer12-HUD-coin-font/HUD/coin_gold.png" id="7_58bem"]
+[ext_resource type="Script" uid="uid://scihwpb42tih" path="res://play_button.gd" id="8_7j4gk"]
+[ext_resource type="AudioStream" uid="uid://hjoaur0yl024" path="res://kenney_pixel-platformer/soundsandmusic/music/Swinging Pants.ogg" id="9_n3q2a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j7vlx"]
+bg_color = Color(0.2775034, 0.39081207, 0.32201335, 0.27450982)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="titlemenu" type="Control" unique_id=1331463072]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1124929951]
+layout_mode = 0
+offset_right = 1024.0
+offset_bottom = 600.0
+color = Color(0.03448361, 0, 0.28818485, 1)
+
+[node name="Label" type="Label" parent="." unique_id=2095154664]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 75.0
+offset_right = 844.0
+offset_bottom = 227.0
+theme_override_colors/font_color = Color(0.4083173, 1.2462022, 0.5626645, 0.7137255)
+theme_override_colors/font_outline_color = Color(1.3401399, 0.62852114, 0.14281309, 1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 70
+text = "adventure time!"
+
+[node name="sol panel" type="Panel" parent="." unique_id=949303761]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 321.0
+offset_right = 467.0
+offset_bottom = 543.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j7vlx")
+
+[node name="space bar" type="TextureRect" parent="sol panel" unique_id=638839481]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 99.0
+offset_right = 188.0
+offset_bottom = 136.0
+texture = ExtResource("2_7j4gk")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="sol panel/space bar" unique_id=1742992187]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -2.0
+offset_right = 177.0
+offset_bottom = 91.0
+theme_override_colors/font_color = Color(0.0071415612, 0.0071415612, 0.0071415603, 1)
+theme_override_font_sizes/font_size = 30
+text = "SPACE
+"
+
+[node name="Label2" type="Label" parent="sol panel/space bar" unique_id=2069566653]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 3.0
+offset_right = 371.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(8.032, 8.032, 8.032, 1)
+theme_override_font_sizes/font_size = 30
+text = ": jump!"
+
+[node name="controls" type="Label" parent="sol panel" unique_id=1503125315]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 25.0
+offset_right = 163.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.49803922, 0.6039216, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "CONTROLS:"
+
+[node name="TextureRect" type="TextureRect" parent="sol panel" unique_id=2055194830]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 169.0
+offset_right = 69.0
+offset_bottom = 205.0
+texture = ExtResource("3_n3q2a")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="sol panel/TextureRect" unique_id=599430167]
+layout_mode = 0
+offset_left = -1.0000002
+offset_top = 31.032654
+offset_right = 24.078308
+offset_bottom = 68.03265
+rotation = -1.5707964
+texture = ExtResource("4_hgfyx")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="sol panel" unique_id=1737228993]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 168.0
+offset_right = 185.0
+offset_bottom = 204.0
+texture = ExtResource("3_n3q2a")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="sol panel/TextureRect2" unique_id=1523565208]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 7.0
+offset_right = 65.07831
+offset_bottom = 44.0
+rotation = 1.5707964
+texture = ExtResource("4_hgfyx")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="sol panel" unique_id=1387649560]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 173.0
+offset_right = 371.0
+offset_bottom = 214.0
+theme_override_font_sizes/font_size = 25
+text = ": MOVE!"
+
+[node name="sağ panel" type="Panel" parent="." unique_id=2006933453]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 315.0
+offset_right = 980.0
+offset_bottom = 537.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j7vlx")
+
+[node name="colin" type="TextureRect" parent="sağ panel" unique_id=802816115]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 53.0
+offset_right = 105.0
+offset_bottom = 116.0
+texture = ExtResource("5_e1sv4")
+expand_mode = 1
+
+[node name="items" type="Label" parent="sağ panel" unique_id=1415940606]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 25.0
+offset_right = 163.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.49803922, 0.6039216, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "ITEMS:"
+
+[node name="_you" type="Label" parent="sağ panel" unique_id=478797773]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 92.0
+offset_right = 180.0
+offset_bottom = 121.0
+theme_override_colors/font_color = Color(8.032, 8.032, 8.032, 1)
+theme_override_font_sizes/font_size = 20
+text = ": you!"
+
+[node name="enemy" type="TextureRect" parent="sağ panel" unique_id=1853594769]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 65.0
+offset_right = 280.0
+offset_bottom = 110.0
+expand_mode = 1
+
+[node name="_enemy" type="Label" parent="sağ panel" unique_id=2019702417]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 91.0
+offset_right = 390.0
+offset_bottom = 114.0
+theme_override_font_sizes/font_size = 20
+text = ": ENEMY!"
+
+[node name="coin" type="TextureRect" parent="sağ panel" unique_id=981568976]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 155.0
+offset_right = 188.0
+offset_bottom = 195.0
+texture = ExtResource("7_58bem")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="sağ panel" unique_id=559102295]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 161.0
+offset_right = 296.0
+offset_bottom = 191.0
+theme_override_font_sizes/font_size = 22
+text = ": COİN!"
+
+[node name="PlayButton" type="Button" parent="." unique_id=778344605]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 207.0
+offset_right = 648.0
+offset_bottom = 282.0
+theme_override_colors/font_color = Color(0.91764706, 0.37254903, 0.17254902, 1)
+theme_override_font_sizes/font_size = 40
+text = "PLAY"
+script = ExtResource("8_7j4gk")
+
+[node name="MusicTitleScreen" type="AudioStreamPlayer" parent="." unique_id=1516896175]
+stream = ExtResource("9_n3q2a")
+volume_db = -12.0
+autoplay = true
+
+[connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_PlayButton_pressed"]
